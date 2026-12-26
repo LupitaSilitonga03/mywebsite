@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Mami &amp; Papi</title>
+  <meta name="description" content="Halaman pribadi penuh kasih untuk Hari Ibu (Mami) dan Hari Ayah (Papi)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-view="portal">
+  <!-- Ambient canvas for soft drifting petals (Mami) or warm golden motes (Papi) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== PORTAL / PILIH MAMI ATAU PAPI ==================== -->
+  <main id="view-portal" class="view view-portal is-active" aria-label="Pilih Mami atau Papi">
+    <div class="portal-shell">
+      <header class="portal-header">
+        <p class="eyebrow" id="portal-eyebrow"></p>
+        <h1 class="portal-title" id="portal-title"></h1>
+        <p class="portal-subtitle" id="portal-subtitle"></p>
+      </header>
+
+      <section class="choice-grid" aria-label="Pilihan halaman orang tua">
+        <!-- Kartu Mami -->
+        <button
+          type="button"
+          class="choice-card choice-card--mami"
+          data-go="mami"
+          aria-label="Masuk ke halaman Hari Ibu untuk Mami"
+        >
+          <div class="choice-card__media">
+            <img id="portal-mami-art" src="" alt="Foto Mami" />
+            <span class="choice-card__badge" id="portal-mami-badge"></span>
+          </div>
+          <div class="choice-card__body">
+            <div class="choice-card__heading">
+              <h2 class="choice-card__name" id="portal-mami-label"></h2>
+              <span class="choice-card__date" id="portal-mami-date"></span>
+            </div>
+            <p class="choice-card__tagline" id="portal-mami-tagline"></p>
+            <span class="choice-card__cta">
+              <span id="portal-mami-cta"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <!-- Kartu Papi -->
+        <button
+          type="button"
+          class="choice-card choice-card--papi"
+          data-go="papi"
+          aria-label="Masuk ke halaman Hari Ayah untuk Papi"
+        >
+          <div class="choice-card__media">
+            <img id="portal-papi-art" src="" alt="Foto Papi" />
+            <span class="choice-card__badge" id="portal-papi-badge"></span>
+          </div>
+          <div class="choice-card__body">
+            <div class="choice-card__heading">
+              <h2 class="choice-card__name" id="portal-papi-label"></h2>
+              <span class="choice-card__date" id="portal-papi-date"></span>
+            </div>
+            <p class="choice-card__tagline" id="portal-papi-tagline"></p>
+            <span class="choice-card__cta">
+              <span id="portal-papi-cta"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </button>
+      </section>
+
+      <div class="portal-video">
+        <a
+          id="portal-video-link"
+          class="video-cta video-cta--portal"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="video-cta__icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7Z" />
+            </svg>
+          </span>
+          <span id="portal-video-label"></span>
+        </a>
+      </div>
+
+      <footer class="portal-footer">
+        <p id="portal-footer-note"></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==================== HALAMAN KHUSUS MAMI ==================== -->
+  <div id="view-mami" class="view view-mami" aria-label="Halaman Hari Ibu untuk Mami" hidden>
+    <nav class="subnav subnav--mami" aria-label="Navigasi Mami">
+      <button type="button" class="subnav__btn" data-go="portal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <span>Kembali</span>
+      </button>
+      <span class="subnav__center" id="mami-nav-label"></span>
+      <button type="button" class="subnav__btn subnav__btn--switch" data-go="papi">
+        <span>Untuk Papi</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </nav>
+
+    <div class="room-container">
+      <!-- Hero Mami -->
+      <header class="mami-hero reveal">
+        <div class="mami-hero__text">
+          <span class="pill pill--mami" id="mami-hero-badge"></span>
+          <h1 class="mami-hero__title">
+            <span id="mami-hero-greeting"></span>
+            <em id="mami-hero-name"></em>
+          </h1>
+          <p class="mami-hero__subtitle" id="mami-hero-subtitle"></p>
+          <a href="#mami-letter-section" class="btn-soft btn-soft--mami">
+            <span>Baca Surat untuk Mami</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+        <div class="mami-hero__frame">
+          <div class="botanical-arch">
+            <img id="mami-hero-image" src="" alt="Untuk Mami" />
+          </div>
+          <span class="frame-caption" id="mami-date-stamp"></span>
+        </div>
+      </header>
+
+      <!-- Surat Mami -->
+      <section id="mami-letter-section" class="section reveal">
+        <article class="letter-paper">
+          <div class="letter-paper__header">
+            <p class="eyebrow eyebrow--mami" id="mami-letter-eyebrow"></p>
+            <h2 class="section-title" id="mami-letter-title"></h2>
+          </div>
+          <p class="letter-salutation" id="mami-letter-salutation"></p>
+          <div class="letter-body" id="mami-letter-paragraphs"></div>
+          <div class="letter-signoff">
+            <p id="mami-letter-closing"></p>
+            <p class="handwritten" id="mami-letter-signature"></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Hal Kecil tentang Mami -->
+      <section class="section reveal">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--mami" id="mami-memories-eyebrow"></p>
+          <h2 class="section-title" id="mami-memories-title"></h2>
+          <p class="section-subtitle" id="mami-memories-subtitle"></p>
+        </header>
+        <div class="mami-cards-grid" id="mami-memories-grid"></div>
+      </section>
+
+      <!-- Galeri Polaroid Mami -->
+      <section class="section reveal">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--mami" id="mami-gallery-eyebrow"></p>
+          <h2 class="section-title" id="mami-gallery-title"></h2>
+          <p class="section-subtitle" id="mami-gallery-subtitle"></p>
+        </header>
+        <div class="polaroid-grid" id="mami-gallery-grid"></div>
+      </section>
+
+      <!-- Pesan Penutup Mami -->
+      <section class="section reveal">
+        <div class="surprise-box surprise-box--mami">
+          <p class="eyebrow eyebrow--mami" id="mami-surprise-eyebrow"></p>
+          <h2 class="section-title" id="mami-surprise-title"></h2>
+          <p class="section-subtitle" id="mami-surprise-subtitle"></p>
+          <button type="button" class="btn-primary btn-primary--mami" id="mami-surprise-btn">
+            <span id="mami-surprise-btn-label"></span>
+          </button>
+          <div class="surprise-reveal" id="mami-surprise-content" hidden>
+            <p class="secret-note secret-note--mami" id="mami-secret-note"></p>
+            <div class="video-reveal-wrap">
+              <a
+                id="mami-video-link"
+                class="video-cta video-cta--mami"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="video-cta__icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7Z" />
+                  </svg>
+                </span>
+                <span id="mami-video-label"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="room-footer room-footer--mami reveal">
+        <blockquote id="mami-footer-quote"></blockquote>
+        <div class="room-footer__actions">
+          <button type="button" class="text-link" data-go="portal">Kembali ke Pilihan Utama</button>
+          <span class="dot" aria-hidden="true"></span>
+          <button type="button" class="text-link" data-go="papi">Lihat Halaman Papi &rarr;</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN KHUSUS PAPI ==================== -->
+  <div id="view-papi" class="view view-papi" aria-label="Halaman Hari Ayah untuk Papi" hidden>
+    <nav class="subnav subnav--papi" aria-label="Navigasi Papi">
+      <button type="button" class="subnav__btn" data-go="portal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <span>Kembali</span>
+      </button>
+      <span class="subnav__center" id="papi-nav-label"></span>
+      <button type="button" class="subnav__btn subnav__btn--switch" data-go="mami">
+        <span>Untuk Mami</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </nav>
+
+    <div class="room-container">
+      <!-- Hero Papi -->
+      <header class="papi-hero reveal">
+        <div class="papi-hero__frame">
+          <div class="gold-plate">
+            <img id="papi-hero-image" src="" alt="Untuk Papi" />
+          </div>
+          <span class="frame-caption frame-caption--papi" id="papi-date-stamp"></span>
+        </div>
+        <div class="papi-hero__text">
+          <span class="pill pill--papi" id="papi-hero-badge"></span>
+          <h1 class="papi-hero__title">
+            <span id="papi-hero-greeting"></span>
+            <em id="papi-hero-name"></em>
+          </h1>
+          <div class="gold-rule" aria-hidden="true"></div>
+          <p class="papi-hero__subtitle" id="papi-hero-subtitle"></p>
+          <a href="#papi-letter-section" class="btn-soft btn-soft--papi">
+            <span>Baca Catatan untuk Papi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Surat Papi -->
+      <section id="papi-letter-section" class="section reveal">
+        <article class="journal-sheet">
+          <div class="journal-sheet__meta">
+            <p class="eyebrow eyebrow--papi" id="papi-letter-eyebrow"></p>
+            <h2 class="section-title section-title--papi" id="papi-letter-title"></h2>
+          </div>
+          <div class="journal-sheet__content">
+            <p class="letter-salutation letter-salutation--papi" id="papi-letter-salutation"></p>
+            <div class="letter-body letter-body--papi" id="papi-letter-paragraphs"></div>
+            <div class="letter-signoff letter-signoff--papi">
+              <p id="papi-letter-closing"></p>
+              <p class="handwritten handwritten--papi" id="papi-letter-signature"></p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Timeline Pelajaran dari Papi -->
+      <section class="section reveal">
+        <header class="section-head section-head--left">
+          <p class="eyebrow eyebrow--papi" id="papi-lessons-eyebrow"></p>
+          <h2 class="section-title section-title--papi" id="papi-lessons-title"></h2>
+          <p class="section-subtitle section-subtitle--papi" id="papi-lessons-subtitle"></p>
+        </header>
+        <ol class="timeline-list" id="papi-lessons-list"></ol>
+      </section>
+
+      <!-- Galeri Darkroom Papi -->
+      <section class="section reveal">
+        <header class="section-head section-head--left">
+          <p class="eyebrow eyebrow--papi" id="papi-gallery-eyebrow"></p>
+          <h2 class="section-title section-title--papi" id="papi-gallery-title"></h2>
+          <p class="section-subtitle section-subtitle--papi" id="papi-gallery-subtitle"></p>
+        </header>
+        <div class="archive-grid" id="papi-gallery-grid"></div>
+      </section>
+
+      <!-- Pesan Penutup Papi -->
+      <section class="section reveal">
+        <div class="surprise-box surprise-box--papi">
+          <p class="eyebrow eyebrow--papi" id="papi-surprise-eyebrow"></p>
+          <h2 class="section-title section-title--papi" id="papi-surprise-title"></h2>
+          <p class="section-subtitle section-subtitle--papi" id="papi-surprise-subtitle"></p>
+          <button type="button" class="btn-primary btn-primary--papi" id="papi-surprise-btn">
+            <span id="papi-surprise-btn-label"></span>
+          </button>
+          <div class="surprise-reveal" id="papi-surprise-content" hidden>
+            <p class="secret-note secret-note--papi" id="papi-secret-note"></p>
+            <div class="video-reveal-wrap">
+              <a
+                id="papi-video-link"
+                class="video-cta video-cta--papi"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="video-cta__icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7Z" />
+                  </svg>
+                </span>
+                <span id="papi-video-label"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="room-footer room-footer--papi reveal">
+        <blockquote id="papi-footer-quote"></blockquote>
+        <div class="room-footer__actions">
+          <button type="button" class="text-link text-link--papi" data-go="portal">Kembali ke Pilihan Utama</button>
+          <span class="dot dot--papi" aria-hidden="true"></span>
+          <button type="button" class="text-link text-link--papi" data-go="mami">Lihat Halaman Mami &rarr;</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Detail kenangan" hidden>
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" data-close-lightbox aria-label="Tutup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div class="lightbox__visual" id="lightbox-visual"></div>
+      <div class="lightbox__meta">
+        <p class="lightbox__date" id="lightbox-date"></p>
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
